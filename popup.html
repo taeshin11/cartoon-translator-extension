@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CartoonTranslator</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      width: 280px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #fff;
+      color: #111827;
+    }
+
+    .header {
+      background: #4f46e5;
+      color: #fff;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .header-icon { font-size: 20px; }
+
+    .header-title {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .header-sub {
+      font-size: 10px;
+      opacity: 0.75;
+      font-weight: 400;
+    }
+
+    .body {
+      padding: 16px;
+      space-y: 12px;
+    }
+
+    .section {
+      margin-bottom: 14px;
+    }
+
+    .section label {
+      display: block;
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #6b7280;
+      margin-bottom: 5px;
+    }
+
+    select {
+      width: 100%;
+      padding: 7px 10px;
+      border: 1px solid #d1d5db;
+      border-radius: 7px;
+      font-size: 13px;
+      color: #111827;
+      background: #f9fafb;
+      outline: none;
+      cursor: pointer;
+    }
+
+    select:focus {
+      border-color: #4f46e5;
+      background: #fff;
+    }
+
+    .divider {
+      height: 1px;
+      background: #f3f4f6;
+      margin: 14px 0;
+    }
+
+    .how-to {
+      background: #f5f3ff;
+      border: 1px solid #e0e7ff;
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+
+    .how-to-title {
+      font-size: 11px;
+      font-weight: 600;
+      color: #4f46e5;
+      margin-bottom: 7px;
+    }
+
+    .how-to ol {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .how-to li {
+      font-size: 11px;
+      color: #4b5563;
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+    }
+
+    .step-num {
+      background: #4f46e5;
+      color: #fff;
+      font-size: 9px;
+      font-weight: 700;
+      border-radius: 50%;
+      min-width: 16px;
+      height: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 0.5px;
+      flex-shrink: 0;
+    }
+
+    .status {
+      font-size: 11px;
+      color: #10b981;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      background: #10b981;
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    .footer {
+      padding: 10px 16px;
+      border-top: 1px solid #f3f4f6;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .footer a {
+      font-size: 10px;
+      color: #6b7280;
+      text-decoration: none;
+    }
+
+    .footer a:hover { color: #4f46e5; }
+
+    .saved-badge {
+      font-size: 10px;
+      color: #10b981;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .saved-badge.show { opacity: 1; }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <div class="header-icon">📖</div>
+    <div>
+      <div class="header-title">CartoonTranslator</div>
+      <div class="header-sub">Hover over any manga image to translate</div>
+    </div>
+  </div>
+
+  <div class="body">
+    <div class="section">
+      <label>Default Source Language</label>
+      <select id="srcLang">
+        <option value="auto">Auto-detect</option>
+        <option value="ja">Japanese</option>
+        <option value="ko">Korean</option>
+        <option value="zh">Chinese (Simplified)</option>
+        <option value="zh-TW">Chinese (Traditional)</option>
+        <option value="en">English</option>
+      </select>
+    </div>
+
+    <div class="section">
+      <label>Default Target Language</label>
+      <select id="tgtLang">
+        <option value="ko">한국어 (Korean)</option>
+        <option value="en">English</option>
+        <option value="ja">Japanese</option>
+        <option value="zh">Chinese (Simplified)</option>
+        <option value="zh-TW">Chinese (Traditional)</option>
+        <option value="es">Spanish</option>
+        <option value="fr">French</option>
+        <option value="de">German</option>
+        <option value="pt">Portuguese</option>
+        <option value="it">Italian</option>
+        <option value="ru">Russian</option>
+        <option value="ar">Arabic</option>
+        <option value="th">Thai</option>
+        <option value="vi">Vietnamese</option>
+        <option value="id">Indonesian</option>
+        <option value="tr">Turkish</option>
+      </select>
+    </div>
+
+    <span class="saved-badge" id="savedBadge">✓ Saved</span>
+
+    <div class="divider"></div>
+
+    <div class="how-to">
+      <div class="how-to-title">How to use</div>
+      <ol>
+        <li>
+          <span class="step-num">1</span>
+          <span>Hover over any manga or comic image</span>
+        </li>
+        <li>
+          <span class="step-num">2</span>
+          <span>Click the purple <b>Translate</b> button</span>
+        </li>
+        <li>
+          <span class="step-num">3</span>
+          <span>Image translates in-place. Toggle original anytime.</span>
+        </li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="status">
+      <div class="status-dot"></div>
+      Active on this page
+    </div>
+    <a href="https://cartoon-translator.vercel.app" target="_blank">Web app ↗</a>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
